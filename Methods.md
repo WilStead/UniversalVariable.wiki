@@ -32,3 +32,10 @@ The `CompareTo` and `Equals` methods are provided, and `let` implements both `IE
 
 ## Operators
 *All* operators are overriden by `let` and will behave as you would expect in most cases. Since they are designed to work on and between any `let` variables regardless of the value they store, some of the less well-defined interactions are described below:
+* The unary negation operators (`-` and `!`) perform a `Reverse` on arrays and strings.
+* The bitwise complement operator (`~`) works as expected on integral numbers, and performs either `ToUpper` or `ToLower` on a string (depending on whether the string is already upper-case), and reverses booleans. It has no effect on arrays or non-integral numbers.
+* Incrementing (`++`) an array adds an empty element to the end; incrementing a string adds a space. Decrementing (`--`) removes the last element or character.
+* When performing mathematical operations, booleans are usually treated as either 0 or 1, and strings with a numeric value as treated as the number they contain. A string like `"true"` or `"false"` is treated the same way as a boolean. Performing a mathematical operation with a non-numeric string in most cases will simply concatenate the operands with the operator between them (e.g. `5 * "foo" == "5*foo"`).
+* Multiplication of two arrays gets the union of those arrays; dividing performs an `Except`; the modulus operation (`%`) gets the difference (all unique elements from both). Any of these operations between an array and a single value (in either order) performs the operation distributively.
+* The shift operators (`<<` and `>>`) work on arrays, removing the appropriate element and adding an empty element to the opposite end, preserving the original length. They work similarly on strings, by removing a character and adding a space to the opposite side. They will reverse a boolean, unless the shift is by an even number.
+* The comparison and logical operators all work on any two `let` instances, using their boolean equivalents (see `ToBoolean` above).
